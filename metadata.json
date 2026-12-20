@@ -1,0 +1,6 @@
+{
+  "name": "RentalHub Database Engineering Hub",
+  "description": "Paket lengkap tugas basis data RentalHub: dataset UNF, analisis anomali dan FD, normalisasi UNF hingga 3NF/BCNF, ERD Crow's Foot, skrip SQL PostgreSQL (DDL, DML, Query Kompleks), justifikasi database, dan draf laporan Bab 1-7.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

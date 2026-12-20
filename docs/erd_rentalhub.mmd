@@ -1,0 +1,124 @@
+erDiagram
+    branches ||--o{ vehicles : "menempatkan"
+    branches ||--o{ drivers : "menugaskan"
+    branches ||--o{ rentals : "pickup_branch"
+    branches ||--o{ rentals : "return_branch"
+    vehicle_categories ||--o{ vehicles : "mengklasifikasi"
+    vehicles ||--o{ maintenance_logs : "memiliki log"
+    vehicles ||--o{ rentals : "disewa pada"
+    users ||--o{ rentals : "membuat"
+    users ||--o{ inspections : "memeriksa"
+    drivers |o--o{ rentals : "mengemudikan"
+    rentals ||--o{ rental_addons : "menyertakan"
+    addons ||--o{ rental_addons : "dipilih pada"
+    rentals ||--o{ payments : "dibayar melalui"
+    rentals ||--o{ inspections : "diperiksa pada"
+
+    branches {
+        int branch_id PK
+        varchar branch_name
+        varchar city
+        text address
+    }
+    users {
+        int user_id PK
+        text uid UK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        varchar whatsapp_number
+        varchar nik_ktp UK
+        varchar sim_number
+        varchar role
+        varchar verification_status
+        text ktp_file_url
+        text sim_file_url
+    }
+    vehicle_categories {
+        int category_id PK
+        varchar category_name UK
+        varchar vehicle_type
+    }
+    vehicles {
+        int vehicle_id PK
+        int branch_id FK
+        int category_id FK
+        varchar brand
+        varchar model
+        varchar plate_number UK
+        int production_year
+        varchar transmission
+        int seat_capacity
+        int current_odometer
+        numeric daily_rate
+        numeric deposit_amount
+        numeric overtime_rate_per_hour
+        varchar status
+    }
+    drivers {
+        int driver_id PK
+        int branch_id FK
+        varchar driver_name
+        varchar license_type
+        numeric daily_fee
+        varchar status
+    }
+    addons {
+        int addon_id PK
+        varchar addon_name UK
+        varchar pricing_type
+        numeric price
+    }
+    rentals {
+        int rental_id PK
+        varchar booking_code UK
+        int user_id FK
+        int vehicle_id FK
+        int pickup_branch_id FK
+        int return_branch_id FK
+        int driver_id FK
+        varchar service_type
+        timestamp start_datetime
+        timestamp end_datetime
+        numeric total_amount
+        varchar rental_status
+    }
+    rental_addons {
+        int rental_addon_id PK
+        int rental_id FK
+        int addon_id FK
+        int quantity
+        numeric unit_price_at_booking
+        numeric subtotal
+    }
+    payments {
+        int payment_id PK
+        int rental_id FK
+        varchar payment_channel
+        numeric amount_paid
+        numeric penalty_amount
+        text proof_file_url
+        varchar payment_status
+        timestamp paid_at
+    }
+    inspections {
+        int inspection_id PK
+        int rental_id FK
+        int inspector_id FK
+        varchar stage
+        int odometer_reading
+        int fuel_percentage
+        text condition_notes
+        int late_hours
+        numeric damage_fee
+        timestamp inspected_at
+    }
+    maintenance_logs {
+        int log_id PK
+        int vehicle_id FK
+        varchar service_type
+        numeric cost
+        int target_odometer
+        text notes
+        timestamp serviced_at
+    }
